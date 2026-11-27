@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PushBot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">PB</div>
+          <div>
+            <h1>PushBot</h1>
+            <p class="brand-sub">GitHub IA Scheduler</p>
+          </div>
+        </div>
+
+        <nav class="nav" role="tablist" aria-label="Vistas de PushBot">
+          <button class="nav-btn is-active" role="tab" aria-selected="true" data-view="panel">
+            Panel
+          </button>
+          <button class="nav-btn" role="tab" aria-selected="false" data-view="projects">
+            Proyectos
+          </button>
+          <button class="nav-btn" role="tab" aria-selected="false" data-view="history">
+            Historial
+          </button>
+          <button class="nav-btn" role="tab" aria-selected="false" data-view="settings">
+            Configuración
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="theme-toggle" class="btn btn-ghost" type="button">
+            Cambiar tema
+          </button>
+          <p id="ipc-meta" class="meta-text">Conectando...</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+        <!-- VIEW: PANEL -->
+        <section id="view-panel" class="view is-active" aria-labelledby="panel-heading">
+          <header class="view-header">
+            <div>
+              <h2 id="panel-heading">Panel diario</h2>
+              <p class="muted">Control de ranuras, estado del motor y aprobación manual.</p>
+            </div>
+            <div class="header-actions">
+              <button id="btn-pause" class="btn btn-secondary" type="button">Pausar</button>
+              <button id="btn-run-now" class="btn btn-primary" type="button">Ejecutar ahora</button>
+            </div>
+          </header>
+
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <span class="kpi-label">Pushes de hoy</span>
+              <strong id="kpi-pushes" class="kpi-value">0 / 0</strong>
+              <span id="kpi-date" class="muted">-</span>
+            </article>
+            <article class="card kpi-card">
+              <span class="kpi-label">Próximo push</span>
+              <strong id="kpi-next-slot" class="kpi-value">--:--</strong>
+              <span id="kpi-slots-list" class="muted">Sin ranuras</span>
+            </article>
+            <article class="card kpi-card">
+              <span class="kpi-label">Estado del motor</span>
+              <strong id="kpi-engine-state" class="kpi-value">Activo</strong>
+              <span id="kpi-modes" class="muted">Modo estándar</span>
+            </article>
+          </div>
+
+          <section id="approval-card" class="card approval-card" hidden aria-labelledby="approval-title">
+            <div class="approval-header">
+              <div>
+                <span class="pill pill-warn">Confirmación requerida</span>
+                <h3 id="approval-title">Revisión previa al commit y push</h3>
+              </div>
+              <div class="header-actions">
+                <button id="btn-reject" class="btn btn-danger" type="button">Rechazar</button>
+                <button id="btn-approve" class="btn btn-primary" type="button">Aprobar y hacer push</button>
+              </div>
+            </div>
+            <p id="approval-meta" class="muted"></p>
+            <label class="field-label" for="approval-commit-msg">Mensaje de commit</label>
+            <pre id="approval-commit-msg" class="code-block"></pre>
+            <label class="field-label" for="approval-diff">Diff generado</label>
+            <pre id="approval-diff" class="code-block diff-block"></pre>
+          </section>
+        </section>
+
+        <!-- VIEW: PROYECTOS -->
+        <section id="view-projects" class="view" hidden aria-labelledby="projects-heading">
+          <header class="view-header">
+            <div>
+              <h2 id="projects-heading">Proyectos</h2>
+              <p class="muted">Planifica proyectos de 15 a 40 fases incrementales y revisa su avance.</p>
+            </div>
+          </header>
+
+          <form id="project-form" class="card form-grid">
+            <h3>Nuevo proyecto</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="proj-name">Nombre</label>
+                <input id="proj-name" name="nombre" type="text" required placeholder="ej. clima-cli" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="proj-stack">Lenguaje / Stack</label>
+                <input id="proj-stack" name="stack" type="text" required placeholder="ej. Rust, Python, Node.js" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="proj-idea">Idea del proyecto</label>
+              <textarea id="proj-idea" name="idea" rows="3" required placeholder="Describe el proyecto pequeño que la IA construirá paso a paso..."></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="proj-repo">URL de repo existente (opcional)</label>
+              <input id="proj-repo" name="repo_url" type="url" placeholder="https://github.com/usuario/repo.git" />
+            </div>
+            <div class="form-actions">
+              <button id="btn-create-project" class="btn btn-primary" type="submit">Planificar proyecto (IA)</button>
+            </div>
+          </form>
+
+          <div id="projects-list" class="stack-list"></div>
+        </section>
+
+        <!-- VIEW: HISTORIAL -->
+        <section id="view-history" class="view" hidden aria-labelledby="history-heading">
+          <header class="view-header">
+            <div>
+              <h2 id="history-heading">Historial</h2>
+              <p class="muted">Registro diario de ejecuciones, commits realizados y errores.</p>
+            </div>
+            <button id="btn-refresh-history" class="btn btn-secondary" type="button">Actualizar</button>
+          </header>
+
+          <section class="card">
+            <h3>Ejecuciones diarias</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Planeados</th>
+                    <th>Hechos</th>
+                    <th>Ranuras</th>
+                    <th>Notas</th>
+                  </tr>
+                </thead>
+                <tbody id="runs-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>Commits y eventos</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha/Hora</th>
+                    <th>Nivel</th>
+                    <th>Commit</th>
+                    <th>Detalle</th>
+                  </tr>
+                </thead>
+                <tbody id="activity-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- VIEW: CONFIGURACION -->
+        <section id="view-settings" class="view" hidden aria-labelledby="settings-heading">
+          <header class="view-header">
+            <div>
+              <h2 id="settings-heading">Configuración y secretos</h2>
+              <p class="muted">Los tokens se almacenan en el llavero del sistema, nunca en config.toml.</p>
+            </div>
+          </header>
+
+          <section class="card">
+            <h3>Secretos en llavero del sistema</h3>
+            <div class="secrets-grid">
+              <div class="secret-box">
+                <div class="secret-head">
+                  <strong>GITHUB_TOKEN</strong>
+                  <span id="badge-gh-secret" class="pill">Sin configurar</span>
+                </div>
+                <div class="inline-form">
+                  <input id="input-gh-secret" type="password" autocomplete="off" placeholder="ghp_... o github_pat_..." />
+                  <button id="btn-save-gh-secret" class="btn btn-primary" type="button">Guardar</button>
+                  <button id="btn-del-gh-secret" class="btn btn-danger" type="button">Borrar</button>
+                </div>
+              </div>
+
+              <div class="secret-box">
+                <div class="secret-head">
+                  <strong>Clave FreeLLMAPI</strong>
+                  <span id="badge-llm-secret" class="pill">Sin configurar</span>
+                </div>
+                <div class="inline-form">
+                  <input id="input-llm-secret" type="password" autocomplete="off" placeholder="API key del proveedor LLM" />
+                  <button id="btn-save-llm-secret" class="btn btn-primary" type="button">Guardar</button>
+                  <button id="btn-del-llm-secret" class="btn btn-danger" type="button">Borrar</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <form id="settings-form" class="card form-grid">
+            <h3>Parámetros generales</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="cfg-base-url">Base URL LLM</label>
+                <input id="cfg-base-url" type="url" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-model">Modelo LLM</label>
+                <input id="cfg-model" type="text" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-gh-user">Usuario GitHub</label>
+                <input id="cfg-gh-user" type="text" placeholder="leleo6" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-gh-email">Email Git</label>
+                <input id="cfg-gh-email" type="email" placeholder="correo@ejemplo.com" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-min-pushes">Pushes mínimos/día (1-3)</label>
+                <input id="cfg-min-pushes" type="number" min="1" max="3" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-max-pushes">Pushes máximos/día (1-3)</label>
+                <input id="cfg-max-pushes" type="number" min="1" max="3" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-start-hour">Hora inicio (0-22)</label>
+                <input id="cfg-start-hour" type="number" min="0" max="22" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-end-hour">Hora fin (1-23)</label>
+                <input id="cfg-end-hour" type="number" min="1" max="23" required />
+              </div>
+              <div class="field">
+                <label class="field-label" for="cfg-max-bytes">Límite bytes por commit</label>
+                <input id="cfg-max-bytes" type="number" min="1024" max="10485760" required />
+              </div>
+            </div>
+
+            <div class="toggles-row">
+              <label class="checkbox-label">
+                <input id="cfg-confirm" type="checkbox" />
+                Modo confirmación manual (revisar diff antes de push)
+              </label>
+              <label class="checkbox-label">
+                <input id="cfg-dry-run" type="checkbox" />
+                Modo dry-run (commit local sin push remoto)
+              </label>
+              <label class="checkbox-label">
+                <input id="cfg-autostart" type="checkbox" />
+                Iniciar automáticamente con el sistema
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Guardar configuración</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

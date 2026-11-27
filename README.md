@@ -1,88 +1,87 @@
-# AI Workspace Template (`plantilla`)
+# PushBot
 
-Personal template repository for working efficiently with AI coding agents across projects. Combines persistent engineering context ([`context-bank/`](context-bank/README.md)) with reusable task workflows ([`skills-bank/`](skills-bank/README.md)) and progressive loading rules ([`AGENTS.md`](AGENTS.md)) to keep token usage low and engineering quality consistent.
+Aplicación de escritorio hecha con **Tauri v2** y **Rust** que planifica proyectos pequeños por fases mediante IA (API compatible con chat completions / FreeLLMAPI) y ejecuta entre 1 y 3 fases diarias con validación real, commits convencionales y `push` a GitHub desde segundo plano.
 
-## Structure
+> **Estado actual**: Fase 0 completada (base del workspace, `pushbot-core`, `src-tauri`, ventana mínima con IPC `ping`, `config.toml` y `tracing`).
+
+## Estado de fases
+
+| Fase | Descripción | Estado | Documentación |
+|------|-------------|--------|---------------|
+| Fase 0 | Base del workspace, `pushbot-core`, ventana Tauri mínima e IPC `ping` | Completada | [Plan](docs/fases/FASE_0_plan.md) · [Acta](docs/fases/FASE_0_acta.md) |
+| Fase 1 | Secretos (`keyring`) y configuración extendida | Pendiente | — |
+| Fase 2 | Cliente LLM (`LlmProvider` y `FreeLlmApi`) | Pendiente | — |
+| Fase 3 | Estado persistente en SQLite (`rusqlite`) | Pendiente | — |
+| Fase 4 | Planificador de proyectos por fases | Pendiente | — |
+| Fase 5 | Ejecutor de fases y escritura segura en workspace | Pendiente | — |
+| Fase 6 | Validador con lista permitida, timeout y escaneo de secretos | Pendiente | — |
+| Fase 7 | Integración Git CLI y API de GitHub | Pendiente | — |
+| Fase 8 | Programador diario en segundo plano, bandeja y notificaciones | Pendiente | — |
+| Fase 9 | Interfaz gráfica vanilla completa (Panel, Proyectos, Historial, Config) | Pendiente | — |
+| Fase 10 | Pruebas de integración, permisos mínimos, CSP final y empaquetado | Pendiente | — |
+
+## Estructura del proyecto
 
 ```text
 .
-├── AGENTS.md                 # Entry-point instructions for AI agents
-├── README.md                 # Repository guide and quick start
-├── .gitignore
-├── .github/
-│   └── workflows/
-│       └── validate.yml      # Automated JSON, skill, and context checks
-├── scripts/
-│   ├── new-project.py        # Scaffold a new project context + register in index.json
-│   ├── new-skill.py          # Scaffold a new skill + register in index.json
-│   └── validate.py           # Local & CI integrity validator
-├── context-bank/             # Persistent global & per-project context
-│   ├── index.json
-│   ├── README.md
-│   ├── global/               # Preferences, coding style, commands, docs standards
-│   ├── projects/             # Active per-project contexts (empty in base template)
-│   └── templates/            # Starters for new projects and docs manuals
-└── skills-bank/              # Reusable agent workflows (Markdown + YAML frontmatter)
-    ├── index.json
-    ├── README.md
-    ├── categories/
-    │   ├── development/
-    │   ├── analysis/
-    │   └── automation/
-    └── templates/
+├── Cargo.toml                  # Workspace Cargo raíz
+├── crates/
+│   └── pushbot-core/           # Lógica de negocio e infraestructura (sin Tauri)
+│       ├── src/
+│       │   ├── lib.rs
+│       │   ├── config.rs       # Lectura/creación de config.toml en app data dir
+│       │   └── error.rs        # Errores tipados con thiserror
+│       └── tests/
+│           └── smoke.rs        # Test de humo
+├── src-tauri/                  # Host Tauri v2 (IPC, ventana, capabilities)
+│   ├── Cargo.toml
+│   ├── build.rs
+│   ├── tauri.conf.json
+│   ├── capabilities/
+│   │   └── default.json
+│   ├── icons/
+│   └── src/
+│       ├── main.rs
+│       ├── lib.rs
+│       └── commands.rs         # Comando IPC ping
+├── ui/                         # Frontend HTML5 + CSS3 + JS vanilla (sin bundler)
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+└── docs/
+    └── fases/                  # Planes y actas por fase
 ```
 
-## Quick Start
+## Requisitos
 
-### 1. Create a Repo from This Template
-Click **Use this template** on GitHub (or clone it directly):
+- **Rust estable** (`rustup`, `cargo`, `rustc`, `clippy`, `rustfmt`). Probado con `rustc 1.100.0` (`stable-x86_64-pc-windows-gnu`).
+- **Compilador C / utilidades binutils en Windows**:
+  - Opción recomendada oficial: Visual Studio 2022 Build Tools (carga de trabajo C++) con `x86_64-pc-windows-msvc`.
+  - Alternativa sin elevación UAC (usada en este entorno): `WinLibs` (MinGW-w64 UCRT, con `gcc.exe`, `dlltool.exe`, `windres.exe`) junto a `stable-x86_64-pc-windows-gnu`.
+- **Microsoft Edge WebView2 Runtime** (preinstalado en Windows 10/11).
+- **Git** (`git` en el `PATH`).
 
-```bash
-git clone https://github.com/leleo6/plantilla.git my-workspace
-cd my-workspace
+## Cómo compilar, validar y ejecutar
+
+> **Nota para Windows con rutas que contienen espacios**: si el directorio del repositorio tiene espacios en su ruta (por ejemplo `Nueva carpeta`) y compilas con MinGW (`windres`), define `CARGO_TARGET_DIR` en una ruta sin espacios antes de ejecutar `cargo`.
+
+```powershell
+# Opcional en Windows MinGW si la ruta del repo contiene espacios
+$env:CARGO_TARGET_DIR = "$env:LOCALAPPDATA\pushbot-target"
+
+# Formato, linter y pruebas del workspace
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+
+# Ejecutar la aplicación Tauri en desarrollo
+cargo run -p pushbot
 ```
 
-### 2. Initialize Context for a New Project
-Use the scaffolding script (or copy `context-bank/templates/project-template/` manually):
+## Plantilla de ingeniería del repositorio
 
-```bash
-python3 scripts/new-project.py my-app --type api --profile full --language TypeScript
+El repositorio conserva además los bancos de contexto y habilidades originales (`AGENTS.md`, `context-bank/`, `skills-bank/`, `scripts/validate.py`). Para validar su integridad:
+
+```powershell
+python scripts/validate.py
 ```
-
-Then refine `stack.md`, `conventions.md`, and `SESSION.md` inside `context-bank/projects/my-app/`.
-
-To scaffold a new reusable skill:
-
-```bash
-python3 scripts/new-skill.py testing-strategy --name "Testing Strategy" --category development --description "Defines unit, integration, and E2E testing patterns"
-```
-
-### 3. Prompt Your AI Agent
-- **Start or resume work**:
-  > Load `context-bank/projects/my-app/SESSION.md` and continue from Step 1 of Next Steps.
-- **Run a specific skill**:
-  > Follow `skills-bank/categories/development/code-review.md` to review this PR.
-- **Save state before ending or compacting**:
-  > Follow `skills-bank/categories/automation/context-handoff.md` and update `SESSION.md`.
-
-## Available Skills
-
-| ID | Category | Description | File |
-|----|----------|-------------|------|
-| `code-review` | `development` | Systematic code review checklist and structured feedback | [code-review.md](skills-bank/categories/development/code-review.md) |
-| `debug-production` | `development` | Structured root-cause debugging for production & runtime issues | [debug-production.md](skills-bank/categories/development/debug-production.md) |
-| `api-design` | `development` | REST/GraphQL/RPC contract design, errors, pagination, and versioning | [api-design.md](skills-bank/categories/development/api-design.md) |
-| `frontend-design` | `development` | Intentional UI direction, React/Next.js performance, and WCAG a11y | [frontend-design.md](skills-bank/categories/development/frontend-design.md) |
-| `software-architecture` | `development` | Quality drivers, Mermaid C4, Clean Architecture, trade-offs, and ADRs | [software-architecture.md](skills-bank/categories/development/software-architecture.md) |
-| `security-audit` | `analysis` | Context mapping, insecure defaults, OWASP/STRIDE, SAST, and PoC triage | [security-audit.md](skills-bank/categories/analysis/security-audit.md) |
-| `context-handoff` | `automation` | Tiered context loading and compact `SESSION.md` cross-session handoff | [context-handoff.md](skills-bank/categories/automation/context-handoff.md) |
-
-## Validation
-
-Run the integrity check locally (requires Python 3.9+):
-
-```bash
-python3 scripts/validate.py
-```
-
-It validates all JSON files, ensures `skills-bank/index.json` matches every skill on disk (including YAML `id`/`category`), verifies `context-bank/index.json` paths, and enforces the `<= 120`-line cap on `SESSION.md` files.

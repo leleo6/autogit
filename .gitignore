@@ -23,6 +23,20 @@ __pycache__/
 *.pyc
 *.log
 
+# Rust & Tauri
+target/
+Cargo.lock
+*.pdb
+src-tauri/gen/
+
+# PushBot runtime & generated workspaces
+projects/
+config.toml
+pushbot.zip
+*.db
+*.db-shm
+*.db-wal
+
 # Optional: uncomment if you want local project contexts to stay private
 # context-bank/projects/*
 # !context-bank/projects/.gitkeep
