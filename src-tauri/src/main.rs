@@ -1,5 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod app;
+mod commands;
+
 fn main() {
-    pushbot_lib::run();
+    app::run();
 }

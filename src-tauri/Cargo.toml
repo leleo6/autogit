@@ -6,10 +6,6 @@ license.workspace = true
 authors.workspace = true
 description = "PushBot desktop application built with Tauri v2"
 
-[lib]
-name = "pushbot_lib"
-crate-type = ["rlib"]
-
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 

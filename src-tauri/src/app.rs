@@ -1,11 +1,10 @@
-pub mod commands;
-
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
 use chrono::Local;
-use commands::{notify_outcome, AppRuntimeState};
+
+use crate::commands::{self, notify_outcome, AppRuntimeState};
 use pushbot_core::config::{config_file_path, default_app_data_dir, load_or_create_config};
 use pushbot_core::init_tracing;
 use pushbot_core::scheduler::PushBotEngine;

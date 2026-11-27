@@ -371,7 +371,8 @@ mod tests {
     #[tokio::test]
     async fn validation_timeout_terminates_slow_command() {
         let ws = temp_ws("timeout");
-        std::fs::write(ws.0.join("slow.py"), "import time\ntime.sleep(5)\n").expect("write slow.py");
+        std::fs::write(ws.0.join("slow.py"), "import time\ntime.sleep(5)\n")
+            .expect("write slow.py");
         let report = run_validation_commands(
             &ws.0,
             &["python slow.py".to_string()],
