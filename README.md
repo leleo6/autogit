@@ -13,6 +13,8 @@ Personal template repository for working efficiently with AI coding agents acros
 │   └── workflows/
 │       └── validate.yml      # Automated JSON, skill, and context checks
 ├── scripts/
+│   ├── new-project.py        # Scaffold a new project context + register in index.json
+│   ├── new-skill.py          # Scaffold a new skill + register in index.json
 │   └── validate.py           # Local & CI integrity validator
 ├── context-bank/             # Persistent global & per-project context
 │   ├── index.json
@@ -41,13 +43,19 @@ cd my-workspace
 ```
 
 ### 2. Initialize Context for a New Project
-Copy the project starter and register it in `context-bank/index.json`:
+Use the scaffolding script (or copy `context-bank/templates/project-template/` manually):
 
 ```bash
-cp -r context-bank/templates/project-template context-bank/projects/my-app
+python3 scripts/new-project.py my-app --type api --profile full --language TypeScript
 ```
 
-Fill in `project.json`, `stack.md`, `conventions.md`, and `SESSION.md` inside `context-bank/projects/my-app/`, then add `"my-app"` to `context-bank/index.json`.
+Then refine `stack.md`, `conventions.md`, and `SESSION.md` inside `context-bank/projects/my-app/`.
+
+To scaffold a new reusable skill:
+
+```bash
+python3 scripts/new-skill.py testing-strategy --name "Testing Strategy" --category development --description "Defines unit, integration, and E2E testing patterns"
+```
 
 ### 3. Prompt Your AI Agent
 - **Start or resume work**:

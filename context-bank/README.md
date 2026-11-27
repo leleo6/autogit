@@ -44,6 +44,8 @@ Each project has a `project.json` with metadata:
   "name": "my-project",
   "description": "Short description",
   "type": "web-app|api|cli|library|mobile|desktop",
+  "docsProfile": "full|lite",
+  "phase": "Phase 1 - Initial Setup",
   "stack": {
     "language": "TypeScript",
     "framework": "Next.js 14",
@@ -61,8 +63,7 @@ Each project has a `project.json` with metadata:
 
 ## Usage
 
-1. **Create project context**: Copy `templates/project-template/` to `projects/<name>/`
-2. **Update `index.json`** by registering the new project entry
-3. **Maintain `decisions.md`** as ADRs (Architecture Decision Records)
-4. **Update `SESSION.md`** at the end of each working session (`<= 120` lines) using the `context-handoff` skill so new sessions resume in < 1,000 tokens
-5. **Reference in prompts**: "Load `context-bank/projects/<name>/SESSION.md` and continue"
+1. **Create project context**: Run `python3 scripts/new-project.py <name>` (or copy `templates/project-template/` to `projects/<name>/` and register it in `index.json`)
+2. **Maintain `decisions.md`** as ADRs (Architecture Decision Records)
+3. **Update `SESSION.md`** at the end of each working session (`<= 120` lines) using the `context-handoff` skill so new sessions resume in < 1,000 tokens
+4. **Reference in prompts**: "Load `context-bank/projects/<name>/SESSION.md` and continue"

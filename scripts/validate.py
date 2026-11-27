@@ -78,6 +78,11 @@ def validate_skills(errors: list[str]) -> None:
             errors.append(
                 f"Frontmatter category '{fm.get('category')}' != index '{category}' in {rel_file}"
             )
+        if not re.fullmatch(r"\d+\.\d+\.\d+", fm.get("version", "")):
+            errors.append(f"Invalid SemVer version '{fm.get('version')}' in {rel_file}")
+        for date_key in ("created", "updated"):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fm.get(date_key, "")):
+                errors.append(f"Invalid {date_key} date '{fm.get(date_key)}' in {rel_file}")
 
     disk_files = {p.resolve() for p in (skills_dir / "categories").rglob("*.md")}
     for extra in sorted(disk_files - indexed_files):
@@ -100,9 +105,22 @@ def validate_context(errors: list[str]) -> None:
         proj_dir = ctx_dir / "projects" / proj_name
         if not proj_dir.is_dir():
             errors.append(f"Indexed project directory missing: context-bank/projects/{proj_name}")
+            continue
+        proj_json = proj_dir / "project.json"
+        if proj_json.is_file():
+            raw = proj_json.read_text(encoding="utf-8")
+            if "{{" in raw and "}}" in raw:
+                errors.append(f"Unreplaced template placeholder in {proj_json.relative_to(ROOT)}")
+            meta = json.loads(raw)
+            profile = meta.get("docsProfile")
+            if profile and profile not in ("full", "lite"):
+                errors.append(f"Invalid docsProfile '{profile}' in {proj_json.relative_to(ROOT)}")
 
     for session_file in (ctx_dir / "projects").rglob("SESSION.md"):
-        line_count = len(session_file.read_text(encoding="utf-8").splitlines())
+        raw_session = session_file.read_text(encoding="utf-8")
+        if "{{" in raw_session and "}}" in raw_session:
+            errors.append(f"Unreplaced template placeholder in {session_file.relative_to(ROOT)}")
+        line_count = len(raw_session.splitlines())
         if line_count > MAX_SESSION_LINES:
             errors.append(
                 f"{session_file.relative_to(ROOT)} exceeds {MAX_SESSION_LINES} lines ({line_count})"

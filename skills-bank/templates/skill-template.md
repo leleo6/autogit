@@ -23,6 +23,14 @@ Step-by-step instructions on how to execute the skill:
 2. **Step 2**: Description
 3. **Step 3**: Description
 
+## Checklist
+- [ ] Criterion 1 verified before concluding
+- [ ] Criterion 2 verified before concluding
+
+## Guardrails / When NOT to Use
+- Do not fabricate command output, file paths, or test results
+- Note when to defer to another skill (e.g., `security-audit`, `software-architecture`)
+
 ## Expected Inputs
 - **input1**: Type/format description
 - **input2**: Type/format description
@@ -39,16 +47,9 @@ Input: ...
 Output: ...
 ```
 
-### Example 2: Complex case
-```text
-Input: ...
-Output: ...
-```
-
 ## Notes & Considerations
 - Warnings, limitations, edge cases
-- References to external documentation
-- Related best practices
+- Related skills or standards
 
 ## Changelog
 | Version | Date | Changes |

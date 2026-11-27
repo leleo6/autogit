@@ -2,6 +2,8 @@
   "name": "{{PROJECT_NAME}}",
   "description": "{{PROJECT_DESCRIPTION}}",
   "type": "{{PROJECT_TYPE}}",
+  "docsProfile": "{{DOCS_PROFILE}}",
+  "phase": "Phase 1 - Initial Setup",
   "stack": {
     "language": "{{LANGUAGE}}",
     "framework": "{{FRAMEWORK}}",

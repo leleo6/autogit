@@ -40,3 +40,4 @@ requires: []  # List of required skill IDs
 1. Check `index.json` to browse all available skills
 2. Read the skill `.md` file for full instructions
 3. Reference the skill in prompts by its `id`
+4. Create new skills with `python3 scripts/new-skill.py <id> --name "<Name>" --category <cat> --description "<Desc>"`

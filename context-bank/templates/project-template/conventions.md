@@ -4,7 +4,9 @@ Extends or overrides `context-bank/global/coding-style.md` and applies the docum
 
 ## Project Folder Structure
 
-Adapt to your language/framework (remove layers you do not need):
+Choose the layout that matches your project's complexity (remove layers you do not need):
+
+### Option A — Modular / Clean Architecture (`Full` apps & APIs)
 
 ```text
 {{PROJECT_NAME}}/
@@ -14,7 +16,7 @@ Adapt to your language/framework (remove layers you do not need):
 │   ├── user-manual.md            # Required in Full profile
 │   └── deployment-manual.md      # Required in Full profile
 ├── src/
-│   ├── modules/                  # Feature modules / bounded contexts (or flat modules for small apps)
+│   ├── modules/                  # Feature modules / bounded contexts
 │   │   └── {{feature}}/
 │   │       ├── domain/           # Pure business rules (zero infra imports)
 │   │       ├── application/      # Use cases / orchestration
@@ -22,6 +24,17 @@ Adapt to your language/framework (remove layers you do not need):
 │   │       └── presentation/     # Routes, UI, CLI handlers
 │   ├── shared/                   # Shared types, errors, helpers
 │   └── config/                   # Schema-validated env/config
+└── tests/
+```
+
+### Option B — Lite / Flat (`scripts`, `CLIs`, `libraries`, prototypes)
+
+```text
+{{PROJECT_NAME}}/
+├── README.md                     # Overview, install, usage examples, commands
+├── docs/
+│   └── technical-manual.md       # Concise architecture & API notes
+├── src/                          # Flat modules or commands
 └── tests/
 ```
 

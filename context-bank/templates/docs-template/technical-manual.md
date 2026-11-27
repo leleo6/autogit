@@ -5,8 +5,9 @@
 ## 1. System Architecture
 
 - **Architectural style**: {{e.g., Modular Monolith / Clean Architecture / CLI}}
-- **Key layers**: `domain/`, `application/`, `infrastructure/`, `presentation/`
+- **Key layers / modules**: {{e.g., `domain/`, `application/`, `infrastructure/`, `presentation/` or flat `src/`}}
 
+*(Optional for Lite profile)*
 ```mermaid
 C4Context
     title System Context - {{PROJECT_NAME}}
@@ -15,7 +16,7 @@ C4Context
     Rel(user, app, "Uses")
 ```
 
-## 2. Data Model
+## 2. Data Model *(if applicable — optional for Lite profile)*
 
 | Entity | Responsibility | Key Fields / Indexes |
 |--------|----------------|----------------------|
