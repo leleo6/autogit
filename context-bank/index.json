@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-11-26",
+  "projects": [],
+  "global": {
+    "userPreferences": "global/user-preferences.json",
+    "codingStyle": "global/coding-style.md",
+    "commonCommands": "global/common-commands.md",
+    "documentationStandards": "global/documentation-standards.md"
+  },
+  "templates": {
+    "project": "templates/project-template/",
+    "docs": "templates/docs-template/"
+  }
+}

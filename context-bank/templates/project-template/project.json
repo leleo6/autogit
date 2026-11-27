@@ -1,0 +1,17 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "description": "{{PROJECT_DESCRIPTION}}",
+  "type": "{{PROJECT_TYPE}}",
+  "stack": {
+    "language": "{{LANGUAGE}}",
+    "framework": "{{FRAMEWORK}}",
+    "database": "{{DATABASE}}",
+    "orm": "{{ORM}}",
+    "testing": "{{TESTING}}",
+    "deployment": "{{DEPLOYMENT}}"
+  },
+  "repository": "{{REPO_URL}}",
+  "created": "{{DATE}}",
+  "active": true,
+  "tags": []
+}

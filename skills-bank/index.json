@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-11-26",
+  "skills": [
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["review", "quality", "best-practices", "pull-request"],
+      "description": "Performs systematic code reviews following a comprehensive quality checklist",
+      "file": "categories/development/code-review.md"
+    },
+    {
+      "id": "debug-production",
+      "name": "Debug Production Issues",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["debugging", "production", "troubleshooting", "root-cause", "incidents"],
+      "description": "Structured root-cause methodology for diagnosing and resolving production and runtime issues",
+      "file": "categories/development/debug-production.md"
+    },
+    {
+      "id": "api-design",
+      "name": "API Design & Contract Review",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["api", "rest", "graphql", "contracts", "openapi", "pagination", "idempotency"],
+      "description": "Designs and evaluates consistent, backward-compatible REST, GraphQL, and RPC API contracts",
+      "file": "categories/development/api-design.md"
+    },
+    {
+      "id": "frontend-design",
+      "name": "Frontend Design & Engineering",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["frontend", "ui-ux", "react", "nextjs", "css", "accessibility", "performance"],
+      "description": "Designs and implements frontend interfaces with intentional aesthetic direction, React/Next.js performance, and WCAG accessibility",
+      "file": "categories/development/frontend-design.md"
+    },
+    {
+      "id": "software-architecture",
+      "name": "Software Architecture & System Design",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["architecture", "system-design", "c4", "adr", "clean-architecture", "trade-offs"],
+      "description": "Designs scalable architectures using quality drivers, C4 modeling, trade-off matrices, Clean Architecture, and ADRs",
+      "file": "categories/development/software-architecture.md"
+    },
+    {
+      "id": "security-audit",
+      "name": "Security Audit & Threat Modeling",
+      "version": "2.0.0",
+      "category": "analysis",
+      "tags": ["security", "owasp", "threat-modeling", "stride", "cvss", "appsec", "sast"],
+      "description": "Executes deep security audits with context mapping, OWASP, STRIDE threat modeling, SAST, and verification",
+      "file": "categories/analysis/security-audit.md"
+    },
+    {
+      "id": "context-handoff",
+      "name": "Token Optimization & Session Handoff",
+      "version": "1.0.0",
+      "category": "automation",
+      "tags": ["tokens", "context", "memory", "handoff", "session", "efficiency"],
+      "description": "Minimizes token consumption via tiered context loading and preserves full task state across new sessions using compact SESSION.md handoffs",
+      "file": "categories/automation/context-handoff.md"
+    }
+  ],
+  "categories": [
+    "development",
+    "analysis",
+    "automation"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "userResponseLanguage": "es",
+  "contextAndSkillsLanguage": "en",
+  "codeStyle": {
+    "indentation": "spaces",
+    "indentSize": 2,
+    "semicolons": true,
+    "quotes": "single",
+    "trailingComma": "es5",
+    "maxLineLength": 100,
+    "strictTypes": true,
+    "maxNestingDepth": 3,
+    "preferImmutable": true,
+    "earlyReturns": true
+  },
+  "preferredTools": {
+    "editor": "vscode",
+    "terminal": "bash",
+    "packageManager": "pnpm",
+    "gitClient": "cli"
+  },
+  "communicationStyle": {
+    "verbosity": "concise",
+    "includeExamples": true,
+    "explainReasoning": true
+  },
+  "focusAreas": [
+    "backend",
+    "frontend",
+    "architecture",
+    "security",
+    "api-design",
+    "databases",
+    "devops",
+    "testing",
+    "documentation"
+  ],
+  "avoidPatterns": [
+    "any types in TypeScript",
+    "console.log in production code",
+    "magic numbers",
+    "commented out code",
+    "premature abstractions before 3 uses",
+    "deeply nested conditionals instead of early returns",
+    "sequential awaits for independent operations",
+    "unvalidated external inputs at boundaries",
+    "empty catch blocks",
+    "closing a project or phase without README.md and docs/ manuals"
+  ],
+  "deliverablesPerCompletedPhaseOrProject": {
+    "requiredRootFile": "README.md",
+    "requiredDocsDir": "docs/",
+    "requiredManuals": [
+      "docs/technical-manual.md",
+      "docs/user-manual.md",
+      "docs/deployment-manual.md"
+    ],
+    "standardReference": "global/documentation-standards.md"
+  }
+}

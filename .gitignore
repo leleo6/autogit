@@ -1,0 +1,28 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# Optional: uncomment if you want local project contexts to stay private
+# context-bank/projects/*
+# !context-bank/projects/.gitkeep
